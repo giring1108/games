@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Párosító játék</title>
+  <title>Játékválasztó</title>
   <style>
     * {
       box-sizing: border-box;
@@ -18,6 +18,68 @@
       justify-content: center;
       align-items: center;
       background: #111;
+      color: #f3f4f6;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    }
+
+    #menu {
+      width: 100%;
+      max-width: 440px;
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    #menu h1 {
+      margin: 0 0 0.5rem;
+      font-size: 1.5rem;
+      text-align: center;
+    }
+
+    .game-btn {
+      padding: 1rem 1.25rem;
+      font-size: 1rem;
+      font-weight: 500;
+      color: #f3f4f6;
+      background: #1c1f26;
+      border: 1px solid #303642;
+      border-radius: 0.6rem;
+      cursor: pointer;
+      text-align: left;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .game-btn:hover {
+      background: #252a34;
+      border-color: #38bdf8;
+    }
+
+    #player-screen {
+      display: none;
+      width: 100vw;
+      height: 100vh;
+      position: relative;
+      justify-content: center;
+      align-items: center;
+    }
+
+    #back-btn {
+      position: fixed;
+      top: 12px;
+      left: 12px;
+      z-index: 10;
+      padding: 0.45rem 0.85rem;
+      font-size: 0.9rem;
+      color: #f3f4f6;
+      background: rgba(28, 31, 38, 0.9);
+      border: 1px solid #303642;
+      border-radius: 0.45rem;
+      cursor: pointer;
+    }
+
+    #back-btn:hover {
+      border-color: #38bdf8;
     }
 
     #container {
@@ -35,7 +97,23 @@
   </style>
 </head>
 <body>
-  <div id="container"></div>
+  <div id="menu">
+    <h1>Válassz egy játékot</h1>
+    <button class="game-btn" type="button" data-swf="Match_divine_paraphernalia_with_their_shadows.swf">
+      1. Match divine paraphernalia with their shadows
+    </button>
+    <button class="game-btn" type="button" data-swf="Memorise_the_location_of_Caitanya_lila_photos_in_the_gallery.swf">
+      2. Memorise_the_location_of_Caitanya_lila_photos_in_the_gallery
+    </button>
+    <button class="game-btn" type="button" data-swf="Memorise_the_location_of_Krishna_lila_photos_in_the_gallery.swf">
+      3. Memorise_the_location_of_Krishna_lila_photos_in_the_gallery
+    </button>
+  </div>
+
+  <div id="player-screen">
+    <button id="back-btn" type="button">← Vissza a játékokhoz</button>
+    <div id="container"></div>
+  </div>
 
   <script src="https://unpkg.com/@ruffle-rs/ruffle"></script>
   <script>
@@ -46,11 +124,32 @@
       autoplay: "auto"
     };
 
-    window.addEventListener("load", () => {
+    const menu = document.getElementById("menu");
+    const playerScreen = document.getElementById("player-screen");
+    const container = document.getElementById("container");
+    const backBtn = document.getElementById("back-btn");
+
+    function startGame(swfFile) {
+      menu.style.display = "none";
+      playerScreen.style.display = "flex";
+      container.innerHTML = "";
+
       const ruffle = window.RufflePlayer.newest();
       const player = ruffle.createPlayer();
-      document.getElementById("container").appendChild(player);
-      player.load("Match_divine_paraphernalia_with_their_shadows.swf");
+      container.appendChild(player);
+      player.load(swfFile);
+    }
+
+    document.querySelectorAll(".game-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        startGame(btn.dataset.swf);
+      });
+    });
+
+    backBtn.addEventListener("click", () => {
+      container.innerHTML = "";
+      playerScreen.style.display = "none";
+      menu.style.display = "flex";
     });
   </script>
 </body>
